@@ -1,21 +1,21 @@
 stacks:
   java:
-    buildCmd: "./mvnw clean package -DskipTests && cp target/*.jar build-out/"
-    testCmd: "./mvnw test"
+    buildCmd: './mvnw clean package -DskipTests && cp target/*.jar build-out/'
+    testCmd: './mvnw test'
     timeoutMinutes: 15
   laravel:
-    buildCmd: "composer install --no-dev --optimize-autoloader && tar -czf build-out/release.tar.gz --exclude=.git ."
-    testCmd: "./vendor/bin/phpunit"
+    buildCmd: 'composer install --no-dev --optimize-autoloader && tar -czf build-out/release.tar.gz --exclude=.git .'
+    testCmd: './vendor/bin/phpunit'
     timeoutMinutes: 10
   node:
-    buildCmd: "npm ci && npm run build && cp -r dist/* build-out/"
-    testCmd: "npm test -- --watchAll=false"
+    buildCmd: 'npm ci && npm run build && cp -r dist/* build-out/'
+    testCmd: 'npm test -- --watchAll=false'
     timeoutMinutes: 10
   docker:
-    buildCmd: "docker build -t \${APP_NAME}:\${BUILD_NUMBER} . && docker save \${APP_NAME}:\${BUILD_NUMBER} -o build-out/image.tar"
-    testCmd: "docker run --rm \${APP_NAME}:\${BUILD_NUMBER} echo 'Container smoke test OK'"
+    buildCmd: 'docker build -t ${APP_NAME}:${BUILD_NUMBER} . && docker save ${APP_NAME}:${BUILD_NUMBER} -o build-out/image.tar'
+    testCmd: 'docker run --rm ${APP_NAME}:${BUILD_NUMBER} echo "Container smoke test OK"'
     timeoutMinutes: 20
   shell:
-    buildCmd: "chmod +x scripts/*.sh && cp -r scripts/* build-out/"
-    testCmd: "bash -n build-out/*.sh"
+    buildCmd: 'chmod +x scripts/*.sh && cp -r scripts/* build-out/'
+    testCmd: 'bash -n build-out/*.sh'
     timeoutMinutes: 5
