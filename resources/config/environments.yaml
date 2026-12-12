@@ -1,0 +1,11 @@
+environments:
+  staging:
+    deployRoot: "/opt/sim-deploy/staging"
+    requireApproval: false
+    keepReleases: 5
+    port: 8081
+  production:
+    deployRoot: "/opt/sim-deploy/production"
+    requireApproval: true
+    keepReleases: 10
+    port: 8080
