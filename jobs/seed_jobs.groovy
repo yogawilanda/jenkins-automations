@@ -3,7 +3,7 @@ folder('CI-CD-Simulations') {
     description('Auto-generated pipelines from jenkins-automations repository')
 }
 
-def repoUrl = 'https://github.com/YOUR_ORG/jenkins-automations.git'
+def repoUrl = 'https://github.com/yogawilanda/jenkins-automations.git'
 
 def pipelines = [
     [name: 'polyglot-sim',        script: 'pipelines/polyglot-sim.Jenkinsfile',        desc: 'Interactive multi-stack CI/CD simulation'],
