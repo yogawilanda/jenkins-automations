@@ -10,7 +10,8 @@ pipeline {
     }
 
     parameters {
-        choice(name: 'STACK', choices: ['java', 'laravel', 'node', 'docker', 'shell'], description: 'Application stack to simulate')
+        choice(
+            name: 'STACK', choices: ['java', 'laravel', 'node', 'docker', 'shell'], description: 'Application stack to simulate')
         string(name: 'APP_NAME', defaultValue: 'payment-gateway', description: 'Simulated service name')
         booleanParam(name: 'SIMULATE_BUILD_ONLY', defaultValue: true, description: 'Generate mock artifacts instead of running real compilers')
         booleanParam(name: 'SIMULATE_DEPLOY_FAILURE', defaultValue: false, description: 'Trigger post-deploy failure in Production to test automatic rollback')
